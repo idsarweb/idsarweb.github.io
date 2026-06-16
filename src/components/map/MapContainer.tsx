@@ -80,7 +80,7 @@ export function MapContainer() {
   return (
     <div className="relative w-full h-[calc(100vh-4rem)] bg-midnight overflow-hidden">
       <ComposableMap
-        projectionConfig={{ scale: 147, center: [0, 20] }}
+        projectionConfig={{ scale: 200, center: [0, 20] }}
         style={{ width: "100%", height: "100%" }}
       >
         <Geographies geography={topoUrl}>
@@ -94,7 +94,10 @@ export function MapContainer() {
                 if (team.position === 1) fill = standingColors.gold;
                 else if (team.position === 2) fill = standingColors.silver;
                 else if (team.position === 3) fill = standingColors.bronze;
-                else if (team.position <= 16) fill = standingColors.participant;
+                else if (team.position === 4) fill = standingColors.fourth;
+                else if (team.position <= 8) fill = standingColors.quarter;
+                else if (team.position <= 16) fill = standingColors.ro16;
+                else fill = standingColors.group;
               }
 
               return (

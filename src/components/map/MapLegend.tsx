@@ -1,9 +1,12 @@
 export function MapLegend() {
   const items = [
-    { color: "#D4AF37", label: "Champion" },
-    { color: "#C0C0C0", label: "Runner-up" },
-    { color: "#CD7F32", label: "3rd Place" },
-    { color: "#9CA3AF", label: "Participant" },
+    { color: "#D4AF37", label: "1st — Champion" },
+    { color: "#C0C0C0", label: "2nd — Runner-up" },
+    { color: "#CD7F32", label: "3rd — Third Place" },
+    { color: "#C8102E", label: "4th Place" },
+    { color: "#F59E0B", label: "Quarter-finals" },
+    { color: "#3B82F6", label: "Round of 16" },
+    { color: "#6B7280", label: "Group Stage" },
     { color: "#E5E7EB", label: "Non-participant" },
   ];
 
