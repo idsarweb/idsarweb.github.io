@@ -26,7 +26,7 @@ export const useTournamentStore = create<TournamentState>((set) => ({
   hoveredTeamId: null,
   selectedTeamId: null,
   loadAllTournaments: (data) => {
-    const years = Array.from(data.keys()).sort((a, b) => a - b);
+    const years = Array.from(data.keys()).sort((a, b) => b - a);
     set({ tournaments: data, availableYears: years });
   },
   setSelectedYear: (year) => set({ selectedYear: year }),

@@ -5,6 +5,7 @@ import { useTournamentStore } from "@/stores/tournament-store";
 export function YearSelector() {
   const selectedYear = useTournamentStore((s) => s.selectedYear);
   const availableYears = useTournamentStore((s) => s.availableYears);
+  const tournaments = useTournamentStore((s) => s.tournaments);
   const setSelectedYear = useTournamentStore((s) => s.setSelectedYear);
 
   return (
@@ -16,14 +17,17 @@ export function YearSelector() {
         className="appearance-none bg-pitch border border-gold/40 text-gold font-display text-sm font-semibold
                    rounded-md pl-3 pr-8 py-2 cursor-pointer
                    hover:border-gold/70 focus:outline-none focus:ring-2 focus:ring-gold/40
-                   transition-colors"
+                   transition-colors min-w-[180px]"
         style={{ backgroundImage: 'none' }}
       >
-        {availableYears.map((year) => (
-          <option key={year} value={year}>
-            {year}
-          </option>
-        ))}
+        {availableYears.map((year) => {
+          const host = tournaments.get(year)?.host ?? '';
+          return (
+            <option key={year} value={year}>
+              {year} — {host}
+            </option>
+          );
+        })}
       </select>
       {/* Custom chevron */}
       <svg
