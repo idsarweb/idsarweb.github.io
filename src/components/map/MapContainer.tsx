@@ -109,7 +109,7 @@ export function MapContainer() {
                   strokeWidth={0.5}
                   style={{
                     default: { outline: "none" },
-                    hover: { outline: "none", fill: team ? "#D4AF37" : fill, opacity: 0.85 },
+                    hover: { outline: "none", fill: team ? "#FFD700" : fill, opacity: 0.85 },
                     pressed: { outline: "none" },
                   }}
                   onMouseMove={(event) => handleMove(geo as { properties: Record<string, unknown> }, event)}

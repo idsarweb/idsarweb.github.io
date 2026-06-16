@@ -1,6 +1,6 @@
 export function MapLegend() {
   const items = [
-    { color: "#D4AF37", label: "1st — Champion" },
+    { color: "#FFD700", label: "1st — Champion" },
     { color: "#C0C0C0", label: "2nd — Runner-up" },
     { color: "#CD7F32", label: "3rd — Third Place" },
     { color: "#C8102E", label: "4th Place" },

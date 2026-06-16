@@ -1,7 +1,7 @@
 export const palette = {
   pitchGreen: '#0A4D2E',
   stadiumWhite: '#F4F6F8',
-  goldTrophy: '#D4AF37',
+  goldTrophy: '#FFD700',
   cardRed: '#C8102E',
   midnightBlue: '#1A1A2E',
   silver: '#C0C0C0',
