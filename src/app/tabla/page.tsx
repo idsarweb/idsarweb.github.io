@@ -2,16 +2,17 @@
 
 import { useSearchParams } from "next/navigation";
 import { useEffect, Suspense } from "react";
-import { useTournamentStore } from "@/stores/tournament-store";
+import { useTournamentStore, getActiveTournament } from "@/stores/tournament-store";
 import { GroupTable, OverallRanking } from "@/components/table/StandingsComponents";
 
 function TablaContent() {
   const searchParams = useSearchParams();
-  const tournament = useTournamentStore((s) => s.tournament);
+  const tournaments = useTournamentStore((s) => s.tournaments);
+  const selectedYear = useTournamentStore((s) => s.selectedYear);
+  const tournament = getActiveTournament(tournaments, selectedYear);
   const hoveredTeamId = useTournamentStore((s) => s.hoveredTeamId);
   const selectedTeamId = useTournamentStore((s) => s.selectedTeamId);
   const setSelectedTeamId = useTournamentStore((s) => s.setSelectedTeamId);
-  // hoveredTeamId is set by the map view; tabla only reads it
 
   useEffect(() => {
     const highlight = searchParams.get("highlight");
@@ -44,12 +45,12 @@ function TablaContent() {
     );
   }
 
-  const groups = ["A", "B", "C", "D", "E", "F", "G", "H"];
+  const groups = tournament.groups.map((g) => g.name);
 
   return (
     <div className="p-4 md:p-6 max-w-7xl mx-auto">
       <h1 className="font-display text-2xl md:text-3xl mb-6 text-midnight">
-        Tabla de Posiciones
+        Tabla de Posiciones — {tournament.name}
       </h1>
 
       {/* Mobile: ranking on top */}

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { YearSelector } from "./YearSelector";
 
 const tabs = [
   { href: "/mapa", label: "Mapa" },
@@ -19,7 +20,7 @@ export function NavBar() {
           <span className="font-display text-xl font-bold text-gold tracking-wide">
             Mundial Resultados
           </span>
-          <div className="flex gap-1">
+          <div className="flex gap-1 flex-1">
             {tabs.map((tab) => {
               const active = pathname === tab.href;
               return (
@@ -37,6 +38,7 @@ export function NavBar() {
               );
             })}
           </div>
+          <YearSelector />
         </div>
       </div>
     </nav>

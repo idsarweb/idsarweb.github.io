@@ -95,18 +95,12 @@ describe('getTeamStandingColor', () => {
 
 describe('getActiveTournament', () => {
   it('selects tournament for the current year', () => {
-    const state = {
-      tournaments: new Map([[2018, tournament]]),
-      selectedYear: 2018,
-    };
-    expect(getActiveTournament(state)).toBe(tournament);
+    const tournaments = new Map([[2018, tournament]]);
+    expect(getActiveTournament(tournaments, 2018)).toBe(tournament);
   });
 
   it('returns null when year not loaded', () => {
-    const state = {
-      tournaments: new Map([[2018, tournament]]),
-      selectedYear: 2022,
-    };
-    expect(getActiveTournament(state)).toBeNull();
+    const tournaments = new Map([[2018, tournament]]);
+    expect(getActiveTournament(tournaments, 2022)).toBeNull();
   });
 });

@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { ComposableMap, Geographies, Geography } from "react-simple-maps";
 import { useState, useCallback, useMemo } from "react";
-import { useTournamentStore, getOverallRanking } from "@/stores/tournament-store";
+import { useTournamentStore, getOverallRanking, getActiveTournament } from "@/stores/tournament-store";
 import { standingColors } from "@/lib/colors";
 import { resolveTopoName } from "@/lib/name-overrides";
 import { TeamTooltip } from "./TeamTooltip";
@@ -13,7 +13,9 @@ const topoUrl = "/maps/world-110m.json";
 
 export function MapContainer() {
   const router = useRouter();
-  const tournament = useTournamentStore((s) => s.tournament);
+  const tournaments = useTournamentStore((s) => s.tournaments);
+  const selectedYear = useTournamentStore((s) => s.selectedYear);
+  const tournament = getActiveTournament(tournaments, selectedYear);
   const setHoveredTeamId = useTournamentStore((s) => s.setHoveredTeamId);
 
   const [tooltip, setTooltip] = useState<{

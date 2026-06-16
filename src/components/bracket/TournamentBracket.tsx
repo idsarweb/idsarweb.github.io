@@ -2,7 +2,7 @@
 
 import { useMemo, useRef, useEffect, useState } from 'react';
 import { linkHorizontal, linkVertical } from 'd3-shape';
-import { useTournamentStore, getKnockoutMatches } from '@/stores/tournament-store';
+import { useTournamentStore, getKnockoutMatches, getActiveTournament } from '@/stores/tournament-store';
 import {
   calculateBracketLayout,
   transposeLayout,
@@ -145,7 +145,9 @@ function BracketStage({ label, x, y, orientation }: BracketStageProps) {
 /* ------------------------------------------------------------------ */
 
 function TournamentBracket() {
-  const tournament = useTournamentStore((s) => s.tournament);
+  const tournaments = useTournamentStore((s) => s.tournaments);
+  const selectedYear = useTournamentStore((s) => s.selectedYear);
+  const tournament = getActiveTournament(tournaments, selectedYear);
   const containerRef = useRef<HTMLDivElement>(null);
   const [orientation, setOrientation] = useState<Orientation>('horizontal');
 

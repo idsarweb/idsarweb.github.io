@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { normalizeHistorical } from './normalize-historical';
 
-function makeRaw(matches: any[]) {
+function makeRaw(matches: unknown[]) {
   return { name: 'Test Cup', matches };
 }
 

@@ -36,9 +36,10 @@ export const useTournamentStore = create<TournamentState>((set) => ({
 
 /** Active tournament derived from selectedYear. */
 export function getActiveTournament(
-  state: Pick<TournamentState, 'tournaments' | 'selectedYear'>
+  tournaments: Map<number, Tournament>,
+  selectedYear: number,
 ): Tournament | null {
-  return state.tournaments.get(state.selectedYear) ?? null;
+  return tournaments.get(selectedYear) ?? null;
 }
 
 /* ---------- selectors ---------- */

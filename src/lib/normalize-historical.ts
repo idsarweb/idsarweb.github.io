@@ -21,37 +21,42 @@ interface RawHistoricalData {
   matches: RawHistoricalMatch[];
 }
 
-function resolveRound(roundName: string): Round | null {
+interface ResolvedRoundKnockout { type: 'knockout'; round: Round }
+interface ResolvedRoundFallback { type: 'fallback_group' }
+
+type ResolvedRound = ResolvedRoundKnockout | ResolvedRoundFallback | null;
+
+function resolveRound(roundName: string): ResolvedRound {
   const lower = roundName.toLowerCase();
 
   if (lower.startsWith('group') && lower.includes('play-off')) {
     // Group play-offs are intra-group tiebreakers
-    return 'group';
+    return { type: 'knockout', round: 'group' };
   }
 
   // Knockout rounds
-  if (lower === 'round of 16') return 'ro16';
+  if (lower === 'round of 16') return { type: 'knockout', round: 'ro16' };
 
-  if (lower.includes('quarter') || lower.includes('quarterfinals')) return 'quarter';
+  if (lower.includes('quarter') || lower.includes('quarterfinals')) return { type: 'knockout', round: 'quarter' };
 
-  if (lower.includes('semi') || lower.includes('semifinals')) return 'semi';
+  if (lower.includes('semi') || lower.includes('semifinals')) return { type: 'knockout', round: 'semi' };
 
   if (
     lower.includes('third') ||
     lower.includes('3rd') ||
     lower === 'match for third place'
   ) {
-    return 'third_place';
+    return { type: 'knockout', round: 'third_place' };
   }
 
-  if (lower === 'final') return 'final';
+  if (lower === 'final') return { type: 'knockout', round: 'final' };
 
-  // Special historical rounds
-  if (lower === 'final round') return 'final'; // 1950 round-robin final
+  // Special: 1950 had a "Final Round" (round-robin group, not knockout)
+  if (lower === 'final round') return { type: 'fallback_group' };
 
   // Early World Cups had knockout formats with no group stage.
   // Treat "Preliminary round" and plain "First round" as ro16.
-  if (lower === 'preliminary round' || lower === 'first round') return 'ro16';
+  if (lower === 'preliminary round' || lower === 'first round') return { type: 'knockout', round: 'ro16' };
 
   return null;
 }
@@ -87,9 +92,10 @@ function toMatch(raw: RawHistoricalMatch, round: Round, idx: number): Match {
 export function normalizeHistorical(raw: RawHistoricalData, year: number): Tournament {
   const allMatches = raw.matches;
 
-  // 1. Build team list from unique participants
+  // 1. Build team list from unique participants (skip canceled matches)
   const teamNames = new Set<string>();
   for (const m of allMatches) {
+    if (!m.score || !Array.isArray(m.score.ft)) continue;
     teamNames.add(m.team1);
     teamNames.add(m.team2);
   }
@@ -106,11 +112,13 @@ export function normalizeHistorical(raw: RawHistoricalData, year: number): Tourn
 
   // Pre-1974 there was no Round-of-16; early years had different knockout names.
   // Some editions (1934, 1938) had NO group stage at all.
-  const hasGroupField = allMatches.some((m) => m.group);
+  // Presence of group field is inferred from match.group.
 
   // 2. Separate group-stage and knockout matches
   const groupMatches: Match[] = [];
   const knockoutMatches: Map<Round, Match[]> = new Map();
+  // Matches like 1950 "Final Round" that don't fit standard rounds go here
+  const fallbackGroupMatches: Match[] = [];
 
   for (let i = 0; i < allMatches.length; i++) {
     const rawMatch = allMatches[i];
@@ -128,8 +136,10 @@ export function normalizeHistorical(raw: RawHistoricalData, year: number): Tourn
     }
 
     const resolved = resolveRound(rawMatch.round);
-    if (resolved) {
-      const round = resolved;
+    if (resolved?.type === 'fallback_group') {
+      fallbackGroupMatches.push(toMatch(rawMatch, 'group', i));
+    } else if (resolved?.type === 'knockout') {
+      const round = resolved.round;
       const list = knockoutMatches.get(round) ?? [];
       list.push(toMatch(rawMatch, round, i));
       knockoutMatches.set(round, list);
@@ -137,6 +147,11 @@ export function normalizeHistorical(raw: RawHistoricalData, year: number): Tourn
       // If we can't resolve the round, treat it as group match for safety
       groupMatches.push(toMatch(rawMatch, 'group', i));
     }
+  }
+
+  // Append special-case fallback group matches to the main group list
+  for (const m of fallbackGroupMatches) {
+    groupMatches.push(m);
   }
 
   // 3. Build Group[] — cluster groupMatches by `group` field (e.g. "Group A")
@@ -151,8 +166,8 @@ export function normalizeHistorical(raw: RawHistoricalData, year: number): Tourn
   }
 
   const groups: Group[] = [];
-  for (const [bucketKey, matches] of groupBuckets) {
-    if (bucketKey === '__nogroup__') continue;
+  groupBuckets.forEach((matches, bucketKey) => {
+    if (bucketKey === '__nogroup__') return;
 
     const teamIds = new Set<string>();
     for (const m of matches) {
@@ -165,7 +180,7 @@ export function normalizeHistorical(raw: RawHistoricalData, year: number): Tourn
       teams: Array.from(teamIds),
       matches,
     });
-  }
+  });
 
   // Ensure groups are sorted A, B, C...
   groups.sort((a, b) => {
