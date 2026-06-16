@@ -5,7 +5,7 @@ import { ComposableMap, Geographies, Geography } from "react-simple-maps";
 import { useState, useCallback, useMemo } from "react";
 import { useTournamentStore, getOverallRanking } from "@/stores/tournament-store";
 import { standingColors } from "@/lib/colors";
-import { resolveIso } from "@/lib/iso-overrides";
+import { resolveTopoName } from "@/lib/name-overrides";
 import { TeamTooltip } from "./TeamTooltip";
 import { MapLegend } from "./MapLegend";
 
@@ -32,21 +32,23 @@ export function MapContainer() {
     return map;
   }, [tournament]);
 
-  const teamByIso = useMemo(() => {
-    if (!tournament) return new Map<string, { id: string; name: string; isoAlpha3: string; flagEmoji?: string; position: number; label: string }>();
-    const map = new Map<string, { id: string; name: string; isoAlpha3: string; flagEmoji?: string; position: number; label: string }>();
+  // Map TopoJSON country name → team data (name-based matching)
+  const teamByName = useMemo(() => {
+    if (!tournament) return new Map<string, { id: string; name: string; flagEmoji?: string; position: number; label: string }>();
+    const map = new Map<string, { id: string; name: string; flagEmoji?: string; position: number; label: string }>();
     for (const t of tournament.teams) {
       const r = ranking.get(t.id);
-      map.set(resolveIso(t.isoAlpha3), { ...t, position: r?.position ?? 99, label: r?.label ?? 'Group Stage' });
+      const topoName = resolveTopoName(t.name);
+      map.set(topoName, { id: t.id, name: t.name, flagEmoji: t.flagEmoji, position: r?.position ?? 99, label: r?.label ?? 'Group Stage' });
     }
     return map;
   }, [tournament, ranking]);
 
   const handleMove = useCallback(
     (geo: { properties: Record<string, unknown> }, event: React.MouseEvent) => {
-      const iso: string | undefined = geo.properties.ISO_A3 as string | undefined;
-      if (!iso || !tournament) return;
-      const team = teamByIso.get(iso) ?? null;
+      const countryName: string | undefined = geo.properties.name as string | undefined;
+      if (!countryName || !tournament) return;
+      const team = teamByName.get(countryName) ?? null;
       if (team) {
         setHoveredTeamId(team.id);
         setTooltip({ team, x: event.clientX + 12, y: event.clientY + 12 });
@@ -55,7 +57,7 @@ export function MapContainer() {
         setTooltip({ team: null, x: 0, y: 0 });
       }
     },
-    [tournament, teamByIso, setHoveredTeamId]
+    [tournament, teamByName, setHoveredTeamId]
   );
 
   const handleLeave = useCallback(() => {
@@ -65,14 +67,14 @@ export function MapContainer() {
 
   const handleClick = useCallback(
     (geo: { properties: Record<string, unknown> }) => {
-      const iso: string | undefined = geo.properties.ISO_A3 as string | undefined;
-      if (!iso || !tournament) return;
-      const team = teamByIso.get(iso);
+      const countryName: string | undefined = geo.properties.name as string | undefined;
+      if (!countryName || !tournament) return;
+      const team = teamByName.get(countryName);
       if (team) {
         router.push(`/tabla?highlight=${team.id}`);
       }
     },
-    [tournament, teamByIso, router]
+    [tournament, teamByName, router]
   );
 
   return (
@@ -85,8 +87,8 @@ export function MapContainer() {
           {({ geographies }) =>
             geographies.map((geo) => {
               const g = geo as { properties: Record<string, unknown>; rsmKey: string };
-              const iso: string | undefined = g.properties.ISO_A3 as string | undefined;
-              const team = iso ? teamByIso.get(iso) : undefined;
+              const countryName: string | undefined = g.properties.name as string | undefined;
+              const team = countryName ? teamByName.get(countryName) : undefined;
               let fill = standingColors["non-participant"];
               if (team) {
                 if (team.position === 1) fill = standingColors.gold;
