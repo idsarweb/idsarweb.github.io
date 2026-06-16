@@ -42,7 +42,7 @@ function BracketNode({ node, match, team1, team2 }: BracketNodeProps) {
       >
         {/* Team 1 */}
         <div className="flex items-center justify-between">
-          <span className={`truncate max-w-[100px] ${isWinner(match.team1Id) ? 'font-bold text-gold' : ''}`}>
+          <span className={`truncate max-w-[100px] font-display ${isWinner(match.team1Id) ? 'font-bold text-gold' : ''}`}>
             {team1?.flagEmoji} {team1?.name ?? match.team1Id}
           </span>
           <span className={`font-mono tabular-nums ${isWinner(match.team1Id) ? 'text-gold font-bold' : 'text-midnight/70'}`}>
@@ -52,7 +52,7 @@ function BracketNode({ node, match, team1, team2 }: BracketNodeProps) {
 
         {/* Team 2 */}
         <div className="flex items-center justify-between mt-1">
-          <span className={`truncate max-w-[100px] ${isWinner(match.team2Id) ? 'font-bold text-gold' : ''}`}>
+          <span className={`truncate max-w-[100px] font-display ${isWinner(match.team2Id) ? 'font-bold text-gold' : ''}`}>
             {team2?.flagEmoji} {team2?.name ?? match.team2Id}
           </span>
           <span className={`font-mono tabular-nums ${isWinner(match.team2Id) ? 'text-gold font-bold' : 'text-midnight/70'}`}>
@@ -98,7 +98,7 @@ function BracketConnector({ connector, orientation }: BracketConnectorProps) {
       d={path ?? ''}
       fill="none"
       stroke="#D4AF37"
-      strokeWidth={1.5}
+      strokeWidth={2}
       strokeOpacity={0.6}
     />
   );
