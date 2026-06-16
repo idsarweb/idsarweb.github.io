@@ -17,12 +17,12 @@ export interface Match {
   date: string;
   team1Id: string;
   team2Id: string;
-  score: Score;
+  score: Score | null;
   group?: string;
   num: number;
 }
 
-export type Round = 'group' | 'ro16' | 'quarter' | 'semi' | 'third_place' | 'final';
+export type Round = 'group' | 'ro32' | 'ro16' | 'quarter' | 'semi' | 'third_place' | 'final';
 
 export interface Group {
   name: string;
