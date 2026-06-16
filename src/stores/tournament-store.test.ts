@@ -3,6 +3,7 @@ import {
   getGroupStandings,
   getOverallRanking,
   getTeamStandingColor,
+  getActiveTournament,
 } from './tournament-store';
 import { normalizeTournament } from '@/lib/normalize';
 import rawData from '@/../data/worldcup-2018.json';
@@ -89,5 +90,23 @@ describe('getTeamStandingColor', () => {
   });
   it('returns non-participant when tournament is null', () => {
     expect(getTeamStandingColor(null, 'FRA')).toBe('non-participant');
+  });
+});
+
+describe('getActiveTournament', () => {
+  it('selects tournament for the current year', () => {
+    const state = {
+      tournaments: new Map([[2018, tournament]]),
+      selectedYear: 2018,
+    };
+    expect(getActiveTournament(state)).toBe(tournament);
+  });
+
+  it('returns null when year not loaded', () => {
+    const state = {
+      tournaments: new Map([[2018, tournament]]),
+      selectedYear: 2022,
+    };
+    expect(getActiveTournament(state)).toBeNull();
   });
 });

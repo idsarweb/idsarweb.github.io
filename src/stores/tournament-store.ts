@@ -8,22 +8,38 @@ import {
 } from '@/types/tournament';
 
 interface TournamentState {
-  tournament: Tournament | null;
+  tournaments: Map<number, Tournament>;
+  selectedYear: number;
+  availableYears: number[];
   hoveredTeamId: string | null;
   selectedTeamId: string | null;
-  loadTournament: (data: Tournament) => void;
+  loadAllTournaments: (data: Map<number, Tournament>) => void;
+  setSelectedYear: (year: number) => void;
   setHoveredTeamId: (id: string | null) => void;
   setSelectedTeamId: (id: string | null) => void;
 }
 
 export const useTournamentStore = create<TournamentState>((set) => ({
-  tournament: null,
+  tournaments: new Map(),
+  selectedYear: 2022,
+  availableYears: [],
   hoveredTeamId: null,
   selectedTeamId: null,
-  loadTournament: (data) => set({ tournament: data }),
+  loadAllTournaments: (data) => {
+    const years = Array.from(data.keys()).sort((a, b) => a - b);
+    set({ tournaments: data, availableYears: years });
+  },
+  setSelectedYear: (year) => set({ selectedYear: year }),
   setHoveredTeamId: (id) => set({ hoveredTeamId: id }),
   setSelectedTeamId: (id) => set({ selectedTeamId: id }),
 }));
+
+/** Active tournament derived from selectedYear. */
+export function getActiveTournament(
+  state: Pick<TournamentState, 'tournaments' | 'selectedYear'>
+): Tournament | null {
+  return state.tournaments.get(state.selectedYear) ?? null;
+}
 
 /* ---------- selectors ---------- */
 
