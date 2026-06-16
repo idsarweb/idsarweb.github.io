@@ -1,0 +1,19 @@
+export const palette = {
+  pitchGreen: '#0A4D2E',
+  stadiumWhite: '#F4F6F8',
+  goldTrophy: '#D4AF37',
+  cardRed: '#C8102E',
+  midnightBlue: '#1A1A2E',
+  silver: '#C0C0C0',
+  bronze: '#CD7F32',
+  neutralGray: '#9CA3AF',
+  lightGray: '#E5E7EB',
+} as const;
+
+export const standingColors: Record<string, string> = {
+  gold: palette.goldTrophy,
+  silver: palette.silver,
+  bronze: palette.bronze,
+  participant: palette.neutralGray,
+  'non-participant': palette.lightGray,
+};
