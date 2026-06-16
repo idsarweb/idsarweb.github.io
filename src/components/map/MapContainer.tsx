@@ -33,11 +33,8 @@ export function MapContainer() {
   }, [tournament]);
 
   const teamByIso = useMemo(() => {
-    if (!tournament) return new Map<string, typeof tournament.teams[0]>();
-    const map = new Map<
-      string,
-      typeof tournament.teams[0] & { position: number; label: string }
-    >();
+    if (!tournament) return new Map<string, { id: string; name: string; isoAlpha3: string; flagEmoji?: string; position: number; label: string }>();
+    const map = new Map<string, { id: string; name: string; isoAlpha3: string; flagEmoji?: string; position: number; label: string }>();
     for (const t of tournament.teams) {
       const r = ranking.get(t.id);
       map.set(resolveIso(t.isoAlpha3), { ...t, position: r?.position ?? 99, label: r?.label ?? 'Group Stage' });
@@ -46,8 +43,8 @@ export function MapContainer() {
   }, [tournament, ranking]);
 
   const handleMove = useCallback(
-    (geo: any, event: React.MouseEvent) => {
-      const iso: string | undefined = geo.properties.ISO_A3;
+    (geo: { properties: Record<string, unknown> }, event: React.MouseEvent) => {
+      const iso: string | undefined = geo.properties.ISO_A3 as string | undefined;
       if (!iso || !tournament) return;
       const team = teamByIso.get(iso) ?? null;
       if (team) {
@@ -67,8 +64,8 @@ export function MapContainer() {
   }, [setHoveredTeamId]);
 
   const handleClick = useCallback(
-    (geo: any) => {
-      const iso: string | undefined = geo.properties.ISO_A3;
+    (geo: { properties: Record<string, unknown> }) => {
+      const iso: string | undefined = geo.properties.ISO_A3 as string | undefined;
       if (!iso || !tournament) return;
       const team = teamByIso.get(iso);
       if (team) {
@@ -87,7 +84,8 @@ export function MapContainer() {
         <Geographies geography={topoUrl}>
           {({ geographies }) =>
             geographies.map((geo) => {
-              const iso: string | undefined = geo.properties.ISO_A3;
+              const g = geo as { properties: Record<string, unknown>; rsmKey: string };
+              const iso: string | undefined = g.properties.ISO_A3 as string | undefined;
               const team = iso ? teamByIso.get(iso) : undefined;
               let fill = standingColors["non-participant"];
               if (team) {
@@ -99,7 +97,7 @@ export function MapContainer() {
 
               return (
                 <Geography
-                  key={geo.rsmKey}
+                  key={g.rsmKey}
                   geography={geo}
                   fill={fill}
                   stroke="#1A1A2E"
@@ -109,9 +107,9 @@ export function MapContainer() {
                     hover: { outline: "none", fill: team ? "#D4AF37" : fill, opacity: 0.85 },
                     pressed: { outline: "none" },
                   }}
-                  onMouseMove={(event) => handleMove(geo, event)}
+                  onMouseMove={(event) => handleMove(geo as { properties: Record<string, unknown> }, event)}
                   onMouseLeave={handleLeave}
-                  onClick={() => handleClick(geo)}
+                  onClick={() => handleClick(geo as { properties: Record<string, unknown> })}
                 />
               );
             })

@@ -9,7 +9,7 @@ export function TournamentProvider({ children }: { children: React.ReactNode }) 
   const loadTournament = useTournamentStore((s) => s.loadTournament);
 
   useEffect(() => {
-    const tournament = normalizeTournament(rawData as any);
+    const tournament = normalizeTournament(rawData);
     loadTournament(tournament);
   }, [loadTournament]);
 
