@@ -61,7 +61,7 @@ function resolveRound(roundName: string): ResolvedRound {
   return null;
 }
 
-function toMatch(raw: RawHistoricalMatch, round: Round, idx: number): Match {
+function toMatch(raw: RawHistoricalMatch, round: Round, idx: number, nameToIso: Map<string, string>): Match {
   const score: Match['score'] = {
     ft: raw.score.ft,
   };
@@ -75,8 +75,8 @@ function toMatch(raw: RawHistoricalMatch, round: Round, idx: number): Match {
     id: `m-${round}-${idx}`,
     round,
     date: raw.date,
-    team1Id: raw.team1,
-    team2Id: raw.team2,
+    team1Id: nameToIso.get(raw.team1) ?? raw.team1,
+    team2Id: nameToIso.get(raw.team2) ?? raw.team2,
     score,
     group: raw.group,
     num: idx,
@@ -110,6 +110,12 @@ export function normalizeHistorical(raw: RawHistoricalData, year: number): Tourn
     };
   });
 
+  // Build name → ISO lookup for match normalization
+  const nameToIso = new Map<string, string>();
+  for (const t of teams) {
+    nameToIso.set(t.name, t.id);
+  }
+
   // Pre-1974 there was no Round-of-16; early years had different knockout names.
   // Some editions (1934, 1938) had NO group stage at all.
   // Presence of group field is inferred from match.group.
@@ -131,21 +137,21 @@ export function normalizeHistorical(raw: RawHistoricalData, year: number): Tourn
     const explicitGroup = rawMatch.group;
 
     if (explicitGroup) {
-      groupMatches.push(toMatch(rawMatch, 'group', i));
+      groupMatches.push(toMatch(rawMatch, 'group', i, nameToIso));
       continue;
     }
 
     const resolved = resolveRound(rawMatch.round);
     if (resolved?.type === 'fallback_group') {
-      fallbackGroupMatches.push(toMatch(rawMatch, 'group', i));
+      fallbackGroupMatches.push(toMatch(rawMatch, 'group', i, nameToIso));
     } else if (resolved?.type === 'knockout') {
       const round = resolved.round;
       const list = knockoutMatches.get(round) ?? [];
-      list.push(toMatch(rawMatch, round, i));
+      list.push(toMatch(rawMatch, round, i, nameToIso));
       knockoutMatches.set(round, list);
     } else {
       // If we can't resolve the round, treat it as group match for safety
-      groupMatches.push(toMatch(rawMatch, 'group', i));
+      groupMatches.push(toMatch(rawMatch, 'group', i, nameToIso));
     }
   }
 
