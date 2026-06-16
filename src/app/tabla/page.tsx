@@ -11,7 +11,7 @@ function TablaContent() {
   const hoveredTeamId = useTournamentStore((s) => s.hoveredTeamId);
   const selectedTeamId = useTournamentStore((s) => s.selectedTeamId);
   const setSelectedTeamId = useTournamentStore((s) => s.setSelectedTeamId);
-  const setHoveredTeamId = useTournamentStore((s) => s.setHoveredTeamId);
+  // hoveredTeamId is set by the map view; tabla only reads it
 
   useEffect(() => {
     const highlight = searchParams.get("highlight");
@@ -45,8 +45,6 @@ function TablaContent() {
   }
 
   const groups = ["A", "B", "C", "D", "E", "F", "G", "H"];
-  const leftGroups = groups.slice(0, 4);
-  const rightGroups = groups.slice(4);
 
   return (
     <div className="p-4 md:p-6 max-w-7xl mx-auto">
