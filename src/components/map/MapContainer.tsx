@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { ComposableMap, Geographies, Geography } from "react-simple-maps";
 import { useState, useCallback, useMemo } from "react";
 import { useTournamentStore, getOverallRanking, getActiveTournament } from "@/stores/tournament-store";
-import { standingColors } from "@/lib/colors";
+import { roundColors } from "@/lib/colors";
 import { resolveTopoName } from "@/lib/name-overrides";
 import { TeamTooltip } from "./TeamTooltip";
 import { MapLegend } from "./MapLegend";
@@ -82,7 +82,7 @@ export function MapContainer() {
   return (
     <div className="relative w-full h-[calc(100vh-4rem)] bg-midnight overflow-hidden">
       <ComposableMap
-        projectionConfig={{ scale: 200, center: [0, 20] }}
+        projectionConfig={{ scale: 250, center: [0, 20] }}
         style={{ width: "100%", height: "100%" }}
       >
         <Geographies geography={topoUrl}>
@@ -91,15 +91,9 @@ export function MapContainer() {
               const g = geo as { properties: Record<string, unknown>; rsmKey: string };
               const countryName: string | undefined = g.properties.name as string | undefined;
               const team = countryName ? teamByName.get(countryName) : undefined;
-              let fill = standingColors["non-participant"];
+              let fill = roundColors["TBD"];
               if (team) {
-                if (team.position === 1) fill = standingColors.gold;
-                else if (team.position === 2) fill = standingColors.silver;
-                else if (team.position === 3) fill = standingColors.bronze;
-                else if (team.position === 4) fill = standingColors.fourth;
-                else if (team.position <= 8) fill = standingColors.quarter;
-                else if (team.position <= 16) fill = standingColors.ro16;
-                else fill = standingColors.group;
+                fill = roundColors[team.label] ?? roundColors["Group Stage"];
               }
 
               return (

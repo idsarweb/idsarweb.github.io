@@ -10,16 +10,28 @@ export const palette = {
   lightGray: '#E5E7EB',
   quarterAmber: '#F59E0B',
   ro16Blue: '#3B82F6',
+  ro32Cyan: '#06B6D4',
   groupGray: '#6B7280',
 } as const;
 
+/** Color per round reached — works for completed and active tournaments. */
+export const roundColors: Record<string, string> = {
+  'Champion': palette.goldTrophy,
+  'Runner-up': palette.silver,
+  '3rd Place': palette.bronze,
+  '4th Place': palette.cardRed,
+  'Quarter-finals': palette.quarterAmber,
+  'Round of 16': palette.ro16Blue,
+  'Round of 32': palette.ro32Cyan,
+  'Group Stage': palette.groupGray,
+  'TBD': palette.lightGray,
+};
+
+/** Legacy alias — kept for backward compat with tournament-store selectors. */
 export const standingColors: Record<string, string> = {
   gold: palette.goldTrophy,
   silver: palette.silver,
   bronze: palette.bronze,
-  fourth: palette.cardRed,
-  quarter: palette.quarterAmber,
-  ro16: palette.ro16Blue,
-  group: palette.groupGray,
+  participant: palette.neutralGray,
   'non-participant': palette.lightGray,
 };
