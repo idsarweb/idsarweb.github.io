@@ -59,6 +59,7 @@ export function getGroupStandings(tournament: Tournament | null, groupName: stri
   }
 
   for (const m of group.matches) {
+    if (m.score === null) continue;
     const [s1, s2] = m.score.ft;
     const t1 = stats.get(m.team1Id)!;
     const t2 = stats.get(m.team2Id)!;
@@ -136,6 +137,7 @@ export function getOverallRanking(tournament: Tournament | null): OverallRanking
 
   // Knockout depth
   const roundDepth: Record<string, number> = {
+    ro32: 0,
     ro16: 1,
     quarter: 2,
     semi: 3,
@@ -146,7 +148,9 @@ export function getOverallRanking(tournament: Tournament | null): OverallRanking
   for (const round of tournament.knockout) {
     const depth = roundDepth[round.round] ?? 0;
     for (const m of round.matches) {
-      const [s1, s2] = getWinner(m);
+      const winner = getWinner(m);
+      if (!winner) continue;
+      const [s1, s2] = winner;
       if (s1 > s2) {
         // team1 advances
         const p = placement.get(m.team2Id)!;
@@ -162,21 +166,27 @@ export function getOverallRanking(tournament: Tournament | null): OverallRanking
   const final = tournament.knockout.find((r) => r.round === 'final');
   if (final?.matches.length) {
     const m = final.matches[0];
-    const [s1, s2] = getWinner(m);
-    const winnerId = s1 > s2 ? m.team1Id : m.team2Id;
-    const runnerId = s1 > s2 ? m.team2Id : m.team1Id;
-    placement.get(winnerId)!.knockoutOrder = 10;
-    placement.get(runnerId)!.knockoutOrder = 9;
+    const winner = getWinner(m);
+    if (winner) {
+      const [s1, s2] = winner;
+      const winnerId = s1 > s2 ? m.team1Id : m.team2Id;
+      const runnerId = s1 > s2 ? m.team2Id : m.team1Id;
+      placement.get(winnerId)!.knockoutOrder = 10;
+      placement.get(runnerId)!.knockoutOrder = 9;
+    }
   }
 
   const third = tournament.knockout.find((r) => r.round === 'third_place');
   if (third?.matches.length) {
     const m = third.matches[0];
-    const [s1, s2] = getWinner(m);
-    const winnerId = s1 > s2 ? m.team1Id : m.team2Id;
-    placement.get(winnerId)!.knockoutOrder = 8;
-    const loserId = s1 > s2 ? m.team2Id : m.team1Id;
-    placement.get(loserId)!.knockoutOrder = 7;
+    const winner = getWinner(m);
+    if (winner) {
+      const [s1, s2] = winner;
+      const winnerId = s1 > s2 ? m.team1Id : m.team2Id;
+      placement.get(winnerId)!.knockoutOrder = 8;
+      const loserId = s1 > s2 ? m.team2Id : m.team1Id;
+      placement.get(loserId)!.knockoutOrder = 7;
+    }
   }
 
   const entries = tournament.teams.map((t) => {
@@ -211,7 +221,7 @@ export function getOverallRanking(tournament: Tournament | null): OverallRanking
   return entries.map((e, i) => ({
     position: i + 1,
     teamId: e.teamId,
-    label: i < labels.length ? labels[i] : 'Group Stage',
+    label: i < labels.length ? labels[i] : e.groupPoints > 0 ? 'Group Stage' : 'TBD',
   }));
 }
 
@@ -232,6 +242,7 @@ export function getTeamStandingColor(
   const entry = ranking.find((r) => r.teamId === teamId);
   if (!entry) return 'participant';
 
+  if (entry.label === 'TBD') return 'non-participant';
   if (entry.position === 1) return 'gold';
   if (entry.position === 2) return 'silver';
   if (entry.position === 3) return 'bronze';
@@ -239,7 +250,8 @@ export function getTeamStandingColor(
   return 'non-participant';
 }
 
-function getWinner(match: Match): [number, number] {
+function getWinner(match: Match): [number, number] | null {
+  if (match.score === null) return null;
   if (match.score.p) return match.score.p;
   if (match.score.et) return match.score.et;
   return match.score.ft;
