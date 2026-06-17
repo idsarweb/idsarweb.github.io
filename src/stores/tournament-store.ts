@@ -206,30 +206,29 @@ export function getOverallRanking(tournament: Tournament | null): OverallRanking
     return b.groupPoints - a.groupPoints;
   });
 
-  const labels = [
-    'Champion',
-    'Runner-up',
-    '3rd Place',
-    '4th Place',
-    'Quarter-finals',
-    'Quarter-finals',
-    'Quarter-finals',
-    'Quarter-finals',
-    'Round of 16',
-    'Round of 16',
-    'Round of 16',
-    'Round of 16',
-    'Round of 16',
-    'Round of 16',
-    'Round of 16',
-    'Round of 16',
-  ];
+  // Assign label based on actual knockoutOrder depth, not array position.
+  // This works for completed tournaments AND active ones (all 0 → all TBD/Group Stage).
+  const orderToLabel: Record<number, string> = {
+    10: 'Champion',
+    9: 'Runner-up',
+    8: '3rd Place',
+    7: '4th Place',
+    5: 'Quarter-finals',
+    4: 'Quarter-finals',
+    3: 'Semi-finals',
+    2: 'Quarter-finals',
+    1: 'Round of 16',
+    0: 'Group Stage',
+  };
 
-  return entries.map((e, i) => ({
-    position: i + 1,
-    teamId: e.teamId,
-    label: i < labels.length ? labels[i] : e.groupPoints > 0 ? 'Group Stage' : 'TBD',
-  }));
+  return entries.map((e, i) => {
+    const label = orderToLabel[e.knockoutOrder] ?? (e.groupPoints > 0 ? 'Group Stage' : 'TBD');
+    return {
+      position: i + 1,
+      teamId: e.teamId,
+      label,
+    };
+  });
 }
 
 export function getKnockoutMatches(tournament: Tournament | null): Match[] {
