@@ -24,8 +24,11 @@ interface BracketNodeProps {
 }
 
 function BracketNode({ node, match, team1, team2 }: BracketNodeProps) {
-  const [s1, s2] = match.score.p ?? match.score.et ?? match.score.ft;
-  const isWinner = (teamId: string) => node.winnerId === teamId;
+  const isFuture = match.score === null;
+  const [s1, s2] = isFuture
+    ? [null, null]
+    : (match.score!.p ?? match.score!.et ?? match.score!.ft);
+  const isWinner = (teamId: string) => !isFuture && node.winnerId === teamId;
 
   return (
     <foreignObject
@@ -46,7 +49,7 @@ function BracketNode({ node, match, team1, team2 }: BracketNodeProps) {
             {team1?.flagEmoji} {team1?.name ?? match.team1Id}
           </span>
           <span className={`font-mono tabular-nums ${isWinner(match.team1Id) ? 'text-gold font-bold' : 'text-midnight/70'}`}>
-            {s1}
+            {isFuture ? '—' : s1}
           </span>
         </div>
 
@@ -56,15 +59,15 @@ function BracketNode({ node, match, team1, team2 }: BracketNodeProps) {
             {team2?.flagEmoji} {team2?.name ?? match.team2Id}
           </span>
           <span className={`font-mono tabular-nums ${isWinner(match.team2Id) ? 'text-gold font-bold' : 'text-midnight/70'}`}>
-            {s2}
+            {isFuture ? '—' : s2}
           </span>
         </div>
 
         {/* Extra time / penalties indicator */}
-        {(match.score.et || match.score.p) && (
+        {!isFuture && (match.score!.et || match.score!.p) && (
           <div className="text-[10px] text-neutral-gray mt-0.5">
-            {match.score.p ? `(${match.score.p[0]}-${match.score.p[1]} pen)` :
-             match.score.et ? `(aet)` : null}
+            {match.score!.p ? `(${match.score!.p[0]}-${match.score!.p[1]} pen)` :
+             match.score!.et ? `(aet)` : null}
           </div>
         )}
       </div>
@@ -109,6 +112,7 @@ function BracketConnector({ connector, orientation }: BracketConnectorProps) {
 /* ------------------------------------------------------------------ */
 
 const roundLabels: Record<string, string> = {
+  ro32: 'Round of 32',
   ro16: 'Round of 16',
   quarter: 'Quarter-finals',
   semi: 'Semi-finals',

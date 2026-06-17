@@ -21,6 +21,7 @@ export function TeamRow({
   teamName,
   flagEmoji,
 }: TeamRowProps) {
+  const hasPlayed = standing.played > 0;
   return (
     <tr
       className={`transition-colors ${
@@ -38,20 +39,22 @@ export function TeamRow({
         </span>
       </td>
       <td className="py-2 px-2 text-center font-mono text-sm">
-        {standing.played}
-      </td>
-      <td className="py-2 px-2 text-center font-mono text-sm">{standing.won}</td>
-      <td className="py-2 px-2 text-center font-mono text-sm">
-        {standing.drawn}
+        {hasPlayed ? standing.played : "—"}
       </td>
       <td className="py-2 px-2 text-center font-mono text-sm">
-        {standing.lost}
+        {hasPlayed ? standing.won : "—"}
       </td>
       <td className="py-2 px-2 text-center font-mono text-sm">
-        {standing.goalsFor}
+        {hasPlayed ? standing.drawn : "—"}
       </td>
       <td className="py-2 px-2 text-center font-mono text-sm">
-        {standing.goalsAgainst}
+        {hasPlayed ? standing.lost : "—"}
+      </td>
+      <td className="py-2 px-2 text-center font-mono text-sm">
+        {hasPlayed ? standing.goalsFor : "—"}
+      </td>
+      <td className="py-2 px-2 text-center font-mono text-sm">
+        {hasPlayed ? standing.goalsAgainst : "—"}
       </td>
       <td
         className={`py-2 px-2 text-center font-mono text-sm ${
@@ -62,12 +65,14 @@ export function TeamRow({
               : ""
         }`}
       >
-        {standing.goalDifference > 0
-          ? `+${standing.goalDifference}`
-          : standing.goalDifference}
+        {hasPlayed
+          ? standing.goalDifference > 0
+            ? `+${standing.goalDifference}`
+            : standing.goalDifference
+          : "—"}
       </td>
       <td className="py-2 px-2 text-center font-mono font-semibold text-sm">
-        {standing.points}
+        {hasPlayed ? standing.points : "—"}
       </td>
     </tr>
   );
