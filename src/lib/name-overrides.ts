@@ -8,6 +8,14 @@ export const nameOverrides: Record<string, string> = {
   Nigeria: 'Nigeria',
   'South Korea': 'South Korea',
   'United States': 'United States of America',
+  USA: 'United States of America',
+  'Bosnia & Herzegovina': 'Bosnia and Herz.',
+  'Czech Republic': 'Czechia',
+  'DR Congo': 'Dem. Rep. Congo',
+  'Ivory Coast': 'Côte d\'Ivoire',
+  Scotland: 'United Kingdom',
+  'Cape Verde': 'Cabo Verde',
+  Curaçao: 'Curaçao',
 };
 
 export function resolveTopoName(teamName: string): string {
