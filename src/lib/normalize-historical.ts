@@ -64,7 +64,7 @@ function resolveRound(roundName: string): ResolvedRound {
 }
 
 function toMatch(raw: RawHistoricalMatch, round: Round, idx: number, nameToIso: Map<string, string>): Match {
-  const score: Match['score'] = raw.score === null
+  const score: Match['score'] = (raw.score == null)
     ? null
     : {
         ft: raw.score.ft,
@@ -96,10 +96,13 @@ function toMatch(raw: RawHistoricalMatch, round: Round, idx: number, nameToIso: 
 export function normalizeHistorical(raw: RawHistoricalData, year: number): Tournament {
   const allMatches = raw.matches;
 
-  // 1. Build team list from unique participants (include future matches without score)
+  // 1. Build team list from unique participants
+  // Skip cancelled matches (no score, no group, historical year ≤2022)
+  // Include future matches (2026+) even without score
   const teamNames = new Set<string>();
   for (const m of allMatches) {
-    if (m.score !== null && (!m.score || !Array.isArray(m.score.ft))) continue;
+    if (m.score == null && !m.group && year < 2026) continue;
+    if (m.score != null && !Array.isArray(m.score.ft)) continue;
     teamNames.add(m.team1);
     teamNames.add(m.team2);
   }
@@ -133,11 +136,10 @@ export function normalizeHistorical(raw: RawHistoricalData, year: number): Tourn
   for (let i = 0; i < allMatches.length; i++) {
     const rawMatch = allMatches[i];
 
-    // Skip canceled/abandoned matches: they have NO score field AND no group
-    // Future matches have score: null and ARE processed
-    if (rawMatch.score !== null && !Array.isArray(rawMatch.score?.ft)) {
-      continue;
-    }
+    // Skip cancelled/abandoned matches: no score, no group, historical year
+    // Future matches (2026+) without score ARE processed
+    if (rawMatch.score == null && !rawMatch.group && year < 2026) continue;
+    if (rawMatch.score != null && !Array.isArray(rawMatch.score?.ft)) continue;
 
     const explicitGroup = rawMatch.group;
 

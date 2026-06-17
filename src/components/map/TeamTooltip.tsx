@@ -21,7 +21,7 @@ export function TeamTooltip({ tooltip }: { tooltip: TooltipState }) {
       style={{ left: x, top: y }}
     >
       <div className="flex items-center gap-2">
-        <span className="font-display text-base">{team.flagEmoji} {team.name}</span>
+        <span className="font-display text-base text-stadium">{team.flagEmoji} {team.name}</span>
       </div>
       <div className="text-stadium/80 mt-1">
         {team.position === 1 && (
