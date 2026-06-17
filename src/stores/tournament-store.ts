@@ -14,6 +14,7 @@ interface TournamentState {
   hoveredTeamId: string | null;
   selectedTeamId: string | null;
   loadAllTournaments: (data: Map<number, Tournament>) => void;
+  updateTournament: (year: number, tournament: Tournament) => void;
   setSelectedYear: (year: number) => void;
   setHoveredTeamId: (id: string | null) => void;
   setSelectedTeamId: (id: string | null) => void;
@@ -30,6 +31,12 @@ export const useTournamentStore = create<TournamentState>((set) => ({
     set({ tournaments: data, availableYears: years });
   },
   setSelectedYear: (year) => set({ selectedYear: year }),
+  updateTournament: (year, tournament) =>
+    set((state) => {
+      const next = new Map(state.tournaments);
+      next.set(year, tournament);
+      return { tournaments: next };
+    }),
   setHoveredTeamId: (id) => set({ hoveredTeamId: id }),
   setSelectedTeamId: (id) => set({ selectedTeamId: id }),
 }));

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { YearSelector } from "./YearSelector";
+import { RefreshButton } from "./RefreshButton";
 
 const tabs = [
   { href: "/mapa", label: "Mapa" },
@@ -39,6 +40,7 @@ export function NavBar() {
             })}
           </div>
           <YearSelector />
+          <RefreshButton />
         </div>
       </div>
     </nav>
