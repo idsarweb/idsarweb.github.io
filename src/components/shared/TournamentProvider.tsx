@@ -26,6 +26,7 @@ import raw2010 from "../../../data/historical/2010.json";
 import raw2014 from "../../../data/historical/2014.json";
 import raw2018 from "../../../data/historical/2018.json";
 import raw2022 from "../../../data/historical/2022.json";
+import raw2026 from "../../../data/historical/2026.json";
 
 const allRaw: [number, unknown][] = [
   [1930, raw1930],
@@ -50,6 +51,7 @@ const allRaw: [number, unknown][] = [
   [2014, raw2014],
   [2018, raw2018],
   [2022, raw2022],
+  [2026, raw2026],
 ];
 
 export function TournamentProvider({ children }: { children: React.ReactNode }) {
@@ -68,7 +70,7 @@ export function TournamentProvider({ children }: { children: React.ReactNode }) 
       }
     }
     loadAllTournaments(map);
-    setSelectedYear(2022);
+    setSelectedYear(2026);
   }, [loadAllTournaments, setSelectedYear]);
 
   return <>{children}</>;

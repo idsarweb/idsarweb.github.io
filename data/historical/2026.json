@@ -1,0 +1,805 @@
+{
+  "name": "World Cup 2026",
+  "matches": [
+    {
+      "round": "Matchday 1",
+      "date": "2026-06-11",
+      "team1": "Mexico",
+      "team2": "Netherlands",
+      "score": null,
+      "group": "Group A"
+    },
+    {
+      "round": "Matchday 1",
+      "date": "2026-06-12",
+      "team1": "Senegal",
+      "team2": "New Zealand",
+      "score": null,
+      "group": "Group A"
+    },
+    {
+      "round": "Matchday 2",
+      "date": "2026-06-13",
+      "team1": "Mexico",
+      "team2": "Senegal",
+      "score": null,
+      "group": "Group A"
+    },
+    {
+      "round": "Matchday 2",
+      "date": "2026-06-14",
+      "team1": "Netherlands",
+      "team2": "New Zealand",
+      "score": null,
+      "group": "Group A"
+    },
+    {
+      "round": "Matchday 3",
+      "date": "2026-06-16",
+      "team1": "Mexico",
+      "team2": "New Zealand",
+      "score": null,
+      "group": "Group A"
+    },
+    {
+      "round": "Matchday 3",
+      "date": "2026-06-17",
+      "team1": "Netherlands",
+      "team2": "Senegal",
+      "score": null,
+      "group": "Group A"
+    },
+    {
+      "round": "Matchday 4",
+      "date": "2026-06-18",
+      "team1": "Canada",
+      "team2": "Denmark",
+      "score": null,
+      "group": "Group B"
+    },
+    {
+      "round": "Matchday 4",
+      "date": "2026-06-19",
+      "team1": "Iran",
+      "team2": "Panama",
+      "score": null,
+      "group": "Group B"
+    },
+    {
+      "round": "Matchday 5",
+      "date": "2026-06-21",
+      "team1": "Canada",
+      "team2": "Iran",
+      "score": null,
+      "group": "Group B"
+    },
+    {
+      "round": "Matchday 5",
+      "date": "2026-06-22",
+      "team1": "Denmark",
+      "team2": "Panama",
+      "score": null,
+      "group": "Group B"
+    },
+    {
+      "round": "Matchday 6",
+      "date": "2026-06-23",
+      "team1": "Canada",
+      "team2": "Panama",
+      "score": null,
+      "group": "Group B"
+    },
+    {
+      "round": "Matchday 6",
+      "date": "2026-06-24",
+      "team1": "Denmark",
+      "team2": "Iran",
+      "score": null,
+      "group": "Group B"
+    },
+    {
+      "round": "Matchday 7",
+      "date": "2026-06-26",
+      "team1": "USA",
+      "team2": "Uruguay",
+      "score": null,
+      "group": "Group C"
+    },
+    {
+      "round": "Matchday 7",
+      "date": "2026-06-27",
+      "team1": "South Korea",
+      "team2": "Norway",
+      "score": null,
+      "group": "Group C"
+    },
+    {
+      "round": "Matchday 8",
+      "date": "2026-06-28",
+      "team1": "USA",
+      "team2": "South Korea",
+      "score": null,
+      "group": "Group C"
+    },
+    {
+      "round": "Matchday 8",
+      "date": "2026-06-29",
+      "team1": "Uruguay",
+      "team2": "Norway",
+      "score": null,
+      "group": "Group C"
+    },
+    {
+      "round": "Matchday 9",
+      "date": "2026-07-01",
+      "team1": "USA",
+      "team2": "Norway",
+      "score": null,
+      "group": "Group C"
+    },
+    {
+      "round": "Matchday 9",
+      "date": "2026-07-02",
+      "team1": "Uruguay",
+      "team2": "South Korea",
+      "score": null,
+      "group": "Group C"
+    },
+    {
+      "round": "Matchday 10",
+      "date": "2026-06-11",
+      "team1": "Argentina",
+      "team2": "Croatia",
+      "score": null,
+      "group": "Group D"
+    },
+    {
+      "round": "Matchday 10",
+      "date": "2026-06-12",
+      "team1": "Morocco",
+      "team2": "Saudi Arabia",
+      "score": null,
+      "group": "Group D"
+    },
+    {
+      "round": "Matchday 11",
+      "date": "2026-06-13",
+      "team1": "Argentina",
+      "team2": "Morocco",
+      "score": null,
+      "group": "Group D"
+    },
+    {
+      "round": "Matchday 11",
+      "date": "2026-06-14",
+      "team1": "Croatia",
+      "team2": "Saudi Arabia",
+      "score": null,
+      "group": "Group D"
+    },
+    {
+      "round": "Matchday 12",
+      "date": "2026-06-16",
+      "team1": "Argentina",
+      "team2": "Saudi Arabia",
+      "score": null,
+      "group": "Group D"
+    },
+    {
+      "round": "Matchday 12",
+      "date": "2026-06-17",
+      "team1": "Croatia",
+      "team2": "Morocco",
+      "score": null,
+      "group": "Group D"
+    },
+    {
+      "round": "Matchday 13",
+      "date": "2026-06-18",
+      "team1": "Brazil",
+      "team2": "Germany",
+      "score": null,
+      "group": "Group E"
+    },
+    {
+      "round": "Matchday 13",
+      "date": "2026-06-19",
+      "team1": "Japan",
+      "team2": "Jamaica",
+      "score": null,
+      "group": "Group E"
+    },
+    {
+      "round": "Matchday 14",
+      "date": "2026-06-21",
+      "team1": "Brazil",
+      "team2": "Japan",
+      "score": null,
+      "group": "Group E"
+    },
+    {
+      "round": "Matchday 14",
+      "date": "2026-06-22",
+      "team1": "Germany",
+      "team2": "Jamaica",
+      "score": null,
+      "group": "Group E"
+    },
+    {
+      "round": "Matchday 15",
+      "date": "2026-06-23",
+      "team1": "Brazil",
+      "team2": "Jamaica",
+      "score": null,
+      "group": "Group E"
+    },
+    {
+      "round": "Matchday 15",
+      "date": "2026-06-24",
+      "team1": "Germany",
+      "team2": "Japan",
+      "score": null,
+      "group": "Group E"
+    },
+    {
+      "round": "Matchday 16",
+      "date": "2026-06-26",
+      "team1": "France",
+      "team2": "Portugal",
+      "score": null,
+      "group": "Group F"
+    },
+    {
+      "round": "Matchday 16",
+      "date": "2026-06-27",
+      "team1": "Egypt",
+      "team2": "Costa Rica",
+      "score": null,
+      "group": "Group F"
+    },
+    {
+      "round": "Matchday 17",
+      "date": "2026-06-28",
+      "team1": "France",
+      "team2": "Egypt",
+      "score": null,
+      "group": "Group F"
+    },
+    {
+      "round": "Matchday 17",
+      "date": "2026-06-29",
+      "team1": "Portugal",
+      "team2": "Costa Rica",
+      "score": null,
+      "group": "Group F"
+    },
+    {
+      "round": "Matchday 18",
+      "date": "2026-07-01",
+      "team1": "France",
+      "team2": "Costa Rica",
+      "score": null,
+      "group": "Group F"
+    },
+    {
+      "round": "Matchday 18",
+      "date": "2026-07-02",
+      "team1": "Portugal",
+      "team2": "Egypt",
+      "score": null,
+      "group": "Group F"
+    },
+    {
+      "round": "Matchday 19",
+      "date": "2026-06-11",
+      "team1": "Spain",
+      "team2": "Belgium",
+      "score": null,
+      "group": "Group G"
+    },
+    {
+      "round": "Matchday 19",
+      "date": "2026-06-12",
+      "team1": "Nigeria",
+      "team2": "Australia",
+      "score": null,
+      "group": "Group G"
+    },
+    {
+      "round": "Matchday 20",
+      "date": "2026-06-13",
+      "team1": "Spain",
+      "team2": "Nigeria",
+      "score": null,
+      "group": "Group G"
+    },
+    {
+      "round": "Matchday 20",
+      "date": "2026-06-14",
+      "team1": "Belgium",
+      "team2": "Australia",
+      "score": null,
+      "group": "Group G"
+    },
+    {
+      "round": "Matchday 21",
+      "date": "2026-06-16",
+      "team1": "Spain",
+      "team2": "Australia",
+      "score": null,
+      "group": "Group G"
+    },
+    {
+      "round": "Matchday 21",
+      "date": "2026-06-17",
+      "team1": "Belgium",
+      "team2": "Nigeria",
+      "score": null,
+      "group": "Group G"
+    },
+    {
+      "round": "Matchday 22",
+      "date": "2026-06-18",
+      "team1": "England",
+      "team2": "Italy",
+      "score": null,
+      "group": "Group H"
+    },
+    {
+      "round": "Matchday 22",
+      "date": "2026-06-19",
+      "team1": "Serbia",
+      "team2": "Qatar",
+      "score": null,
+      "group": "Group H"
+    },
+    {
+      "round": "Matchday 23",
+      "date": "2026-06-21",
+      "team1": "England",
+      "team2": "Serbia",
+      "score": null,
+      "group": "Group H"
+    },
+    {
+      "round": "Matchday 23",
+      "date": "2026-06-22",
+      "team1": "Italy",
+      "team2": "Qatar",
+      "score": null,
+      "group": "Group H"
+    },
+    {
+      "round": "Matchday 24",
+      "date": "2026-06-23",
+      "team1": "England",
+      "team2": "Qatar",
+      "score": null,
+      "group": "Group H"
+    },
+    {
+      "round": "Matchday 24",
+      "date": "2026-06-24",
+      "team1": "Italy",
+      "team2": "Serbia",
+      "score": null,
+      "group": "Group H"
+    },
+    {
+      "round": "Matchday 25",
+      "date": "2026-06-26",
+      "team1": "Colombia",
+      "team2": "Switzerland",
+      "score": null,
+      "group": "Group I"
+    },
+    {
+      "round": "Matchday 25",
+      "date": "2026-06-27",
+      "team1": "Tunisia",
+      "team2": "Iraq",
+      "score": null,
+      "group": "Group I"
+    },
+    {
+      "round": "Matchday 26",
+      "date": "2026-06-28",
+      "team1": "Colombia",
+      "team2": "Tunisia",
+      "score": null,
+      "group": "Group I"
+    },
+    {
+      "round": "Matchday 26",
+      "date": "2026-06-29",
+      "team1": "Switzerland",
+      "team2": "Iraq",
+      "score": null,
+      "group": "Group I"
+    },
+    {
+      "round": "Matchday 27",
+      "date": "2026-07-01",
+      "team1": "Colombia",
+      "team2": "Iraq",
+      "score": null,
+      "group": "Group I"
+    },
+    {
+      "round": "Matchday 27",
+      "date": "2026-07-02",
+      "team1": "Switzerland",
+      "team2": "Tunisia",
+      "score": null,
+      "group": "Group I"
+    },
+    {
+      "round": "Matchday 28",
+      "date": "2026-06-11",
+      "team1": "Ecuador",
+      "team2": "Austria",
+      "score": null,
+      "group": "Group J"
+    },
+    {
+      "round": "Matchday 28",
+      "date": "2026-06-12",
+      "team1": "Ghana",
+      "team2": "United Arab Emirates",
+      "score": null,
+      "group": "Group J"
+    },
+    {
+      "round": "Matchday 29",
+      "date": "2026-06-13",
+      "team1": "Ecuador",
+      "team2": "Ghana",
+      "score": null,
+      "group": "Group J"
+    },
+    {
+      "round": "Matchday 29",
+      "date": "2026-06-14",
+      "team1": "Austria",
+      "team2": "United Arab Emirates",
+      "score": null,
+      "group": "Group J"
+    },
+    {
+      "round": "Matchday 30",
+      "date": "2026-06-16",
+      "team1": "Ecuador",
+      "team2": "United Arab Emirates",
+      "score": null,
+      "group": "Group J"
+    },
+    {
+      "round": "Matchday 30",
+      "date": "2026-06-17",
+      "team1": "Austria",
+      "team2": "Ghana",
+      "score": null,
+      "group": "Group J"
+    },
+    {
+      "round": "Matchday 31",
+      "date": "2026-06-18",
+      "team1": "Peru",
+      "team2": "Sweden",
+      "score": null,
+      "group": "Group K"
+    },
+    {
+      "round": "Matchday 31",
+      "date": "2026-06-19",
+      "team1": "Cameroon",
+      "team2": "China",
+      "score": null,
+      "group": "Group K"
+    },
+    {
+      "round": "Matchday 32",
+      "date": "2026-06-21",
+      "team1": "Peru",
+      "team2": "Cameroon",
+      "score": null,
+      "group": "Group K"
+    },
+    {
+      "round": "Matchday 32",
+      "date": "2026-06-22",
+      "team1": "Sweden",
+      "team2": "China",
+      "score": null,
+      "group": "Group K"
+    },
+    {
+      "round": "Matchday 33",
+      "date": "2026-06-23",
+      "team1": "Peru",
+      "team2": "China",
+      "score": null,
+      "group": "Group K"
+    },
+    {
+      "round": "Matchday 33",
+      "date": "2026-06-24",
+      "team1": "Sweden",
+      "team2": "Cameroon",
+      "score": null,
+      "group": "Group K"
+    },
+    {
+      "round": "Matchday 34",
+      "date": "2026-06-26",
+      "team1": "Chile",
+      "team2": "Poland",
+      "score": null,
+      "group": "Group L"
+    },
+    {
+      "round": "Matchday 34",
+      "date": "2026-06-27",
+      "team1": "Algeria",
+      "team2": "Uzbekistan",
+      "score": null,
+      "group": "Group L"
+    },
+    {
+      "round": "Matchday 35",
+      "date": "2026-06-28",
+      "team1": "Chile",
+      "team2": "Algeria",
+      "score": null,
+      "group": "Group L"
+    },
+    {
+      "round": "Matchday 35",
+      "date": "2026-06-29",
+      "team1": "Poland",
+      "team2": "Uzbekistan",
+      "score": null,
+      "group": "Group L"
+    },
+    {
+      "round": "Matchday 36",
+      "date": "2026-07-01",
+      "team1": "Chile",
+      "team2": "Uzbekistan",
+      "score": null,
+      "group": "Group L"
+    },
+    {
+      "round": "Matchday 36",
+      "date": "2026-07-02",
+      "team1": "Poland",
+      "team2": "Algeria",
+      "score": null,
+      "group": "Group L"
+    },
+    {
+      "round": "Round of 32",
+      "date": "2026-07-04",
+      "team1": "TBD",
+      "team2": "TBD",
+      "score": null
+    },
+    {
+      "round": "Round of 32",
+      "date": "2026-07-04",
+      "team1": "TBD",
+      "team2": "TBD",
+      "score": null
+    },
+    {
+      "round": "Round of 32",
+      "date": "2026-07-04",
+      "team1": "TBD",
+      "team2": "TBD",
+      "score": null
+    },
+    {
+      "round": "Round of 32",
+      "date": "2026-07-04",
+      "team1": "TBD",
+      "team2": "TBD",
+      "score": null
+    },
+    {
+      "round": "Round of 32",
+      "date": "2026-07-04",
+      "team1": "TBD",
+      "team2": "TBD",
+      "score": null
+    },
+    {
+      "round": "Round of 32",
+      "date": "2026-07-04",
+      "team1": "TBD",
+      "team2": "TBD",
+      "score": null
+    },
+    {
+      "round": "Round of 32",
+      "date": "2026-07-04",
+      "team1": "TBD",
+      "team2": "TBD",
+      "score": null
+    },
+    {
+      "round": "Round of 32",
+      "date": "2026-07-04",
+      "team1": "TBD",
+      "team2": "TBD",
+      "score": null
+    },
+    {
+      "round": "Round of 32",
+      "date": "2026-07-04",
+      "team1": "TBD",
+      "team2": "TBD",
+      "score": null
+    },
+    {
+      "round": "Round of 32",
+      "date": "2026-07-04",
+      "team1": "TBD",
+      "team2": "TBD",
+      "score": null
+    },
+    {
+      "round": "Round of 32",
+      "date": "2026-07-04",
+      "team1": "TBD",
+      "team2": "TBD",
+      "score": null
+    },
+    {
+      "round": "Round of 32",
+      "date": "2026-07-04",
+      "team1": "TBD",
+      "team2": "TBD",
+      "score": null
+    },
+    {
+      "round": "Round of 32",
+      "date": "2026-07-04",
+      "team1": "TBD",
+      "team2": "TBD",
+      "score": null
+    },
+    {
+      "round": "Round of 32",
+      "date": "2026-07-04",
+      "team1": "TBD",
+      "team2": "TBD",
+      "score": null
+    },
+    {
+      "round": "Round of 32",
+      "date": "2026-07-04",
+      "team1": "TBD",
+      "team2": "TBD",
+      "score": null
+    },
+    {
+      "round": "Round of 32",
+      "date": "2026-07-04",
+      "team1": "TBD",
+      "team2": "TBD",
+      "score": null
+    },
+    {
+      "round": "Round of 16",
+      "date": "2026-07-08",
+      "team1": "TBD",
+      "team2": "TBD",
+      "score": null
+    },
+    {
+      "round": "Round of 16",
+      "date": "2026-07-08",
+      "team1": "TBD",
+      "team2": "TBD",
+      "score": null
+    },
+    {
+      "round": "Round of 16",
+      "date": "2026-07-08",
+      "team1": "TBD",
+      "team2": "TBD",
+      "score": null
+    },
+    {
+      "round": "Round of 16",
+      "date": "2026-07-08",
+      "team1": "TBD",
+      "team2": "TBD",
+      "score": null
+    },
+    {
+      "round": "Round of 16",
+      "date": "2026-07-08",
+      "team1": "TBD",
+      "team2": "TBD",
+      "score": null
+    },
+    {
+      "round": "Round of 16",
+      "date": "2026-07-08",
+      "team1": "TBD",
+      "team2": "TBD",
+      "score": null
+    },
+    {
+      "round": "Round of 16",
+      "date": "2026-07-08",
+      "team1": "TBD",
+      "team2": "TBD",
+      "score": null
+    },
+    {
+      "round": "Round of 16",
+      "date": "2026-07-08",
+      "team1": "TBD",
+      "team2": "TBD",
+      "score": null
+    },
+    {
+      "round": "Quarter-finals",
+      "date": "2026-07-11",
+      "team1": "TBD",
+      "team2": "TBD",
+      "score": null
+    },
+    {
+      "round": "Quarter-finals",
+      "date": "2026-07-11",
+      "team1": "TBD",
+      "team2": "TBD",
+      "score": null
+    },
+    {
+      "round": "Quarter-finals",
+      "date": "2026-07-11",
+      "team1": "TBD",
+      "team2": "TBD",
+      "score": null
+    },
+    {
+      "round": "Quarter-finals",
+      "date": "2026-07-11",
+      "team1": "TBD",
+      "team2": "TBD",
+      "score": null
+    },
+    {
+      "round": "Semi-finals",
+      "date": "2026-07-14",
+      "team1": "TBD",
+      "team2": "TBD",
+      "score": null
+    },
+    {
+      "round": "Semi-finals",
+      "date": "2026-07-14",
+      "team1": "TBD",
+      "team2": "TBD",
+      "score": null
+    },
+    {
+      "round": "Match for third place",
+      "date": "2026-07-17",
+      "team1": "TBD",
+      "team2": "TBD",
+      "score": null
+    },
+    {
+      "round": "Final",
+      "date": "2026-07-19",
+      "team1": "TBD",
+      "team2": "TBD",
+      "score": null
+    }
+  ]
+}

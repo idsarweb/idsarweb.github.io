@@ -104,6 +104,7 @@ const countryMap: Record<string, CountryInfo> = {
   'United Arab Emirates': { isoAlpha3: 'ARE', flagEmoji: flag('AE') },
   'United States': { isoAlpha3: 'USA', flagEmoji: flag('US') },
   Uruguay: { isoAlpha3: 'URY', flagEmoji: flag('UY') },
+  Uzbekistan: { isoAlpha3: 'UZB', flagEmoji: flag('UZ') },
   Wales: { isoAlpha3: 'GBR', flagEmoji: '\u{1F3F4}\u{E0067}\u{E0062}\u{E0065}\u{E006E}\u{E0067}\u{E007F}' },
   'West Germany': { isoAlpha3: 'DEU', flagEmoji: flag('DE') },
   Yugoslavia: { isoAlpha3: 'SRB', flagEmoji: flag('RS') },
