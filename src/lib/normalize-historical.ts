@@ -11,7 +11,7 @@ interface RawHistoricalMatch {
     ht?: [number, number];
     et?: [number, number];
     p?: [number, number];
-  };
+  } | null;
   group?: string;
   ground?: string;
 }
@@ -35,6 +35,8 @@ function resolveRound(roundName: string): ResolvedRound {
   }
 
   // Knockout rounds
+  if (lower === 'round of 32') return { type: 'knockout', round: 'ro32' };
+
   if (lower === 'round of 16') return { type: 'knockout', round: 'ro16' };
 
   if (lower.includes('quarter') || lower.includes('quarterfinals')) return { type: 'knockout', round: 'quarter' };
@@ -62,13 +64,15 @@ function resolveRound(roundName: string): ResolvedRound {
 }
 
 function toMatch(raw: RawHistoricalMatch, round: Round, idx: number, nameToIso: Map<string, string>): Match {
-  const score: Match['score'] = {
-    ft: raw.score.ft,
-  };
-  if (raw.score.et) {
+  const score: Match['score'] = raw.score === null
+    ? null
+    : {
+        ft: raw.score.ft,
+      };
+  if (score && raw.score?.et) {
     score.et = raw.score.et;
   }
-  if (raw.score.p) {
+  if (score && raw.score?.p) {
     score.p = raw.score.p;
   }
   return {
@@ -92,10 +96,10 @@ function toMatch(raw: RawHistoricalMatch, round: Round, idx: number, nameToIso: 
 export function normalizeHistorical(raw: RawHistoricalData, year: number): Tournament {
   const allMatches = raw.matches;
 
-  // 1. Build team list from unique participants (skip canceled matches)
+  // 1. Build team list from unique participants (include future matches without score)
   const teamNames = new Set<string>();
   for (const m of allMatches) {
-    if (!m.score || !Array.isArray(m.score.ft)) continue;
+    if (m.score && !Array.isArray(m.score.ft)) continue;
     teamNames.add(m.team1);
     teamNames.add(m.team2);
   }
@@ -129,8 +133,9 @@ export function normalizeHistorical(raw: RawHistoricalData, year: number): Tourn
   for (let i = 0; i < allMatches.length; i++) {
     const rawMatch = allMatches[i];
 
-    // Skip canceled/abandoned matches with no score
-    if (!rawMatch.score || !Array.isArray(rawMatch.score.ft)) {
+    // Skip canceled/abandoned matches: they have NO score field AND no group
+    // Future matches have score: null and ARE processed
+    if (rawMatch.score !== null && !Array.isArray(rawMatch.score?.ft)) {
       continue;
     }
 
@@ -196,7 +201,7 @@ export function normalizeHistorical(raw: RawHistoricalData, year: number): Tourn
   });
 
   // 4. Build KnockoutRound[]
-  const roundOrder: Round[] = ['ro16', 'quarter', 'semi', 'third_place', 'final'];
+  const roundOrder: Round[] = ['ro32', 'ro16', 'quarter', 'semi', 'third_place', 'final'];
   const knockout: KnockoutRound[] = [];
 
   for (const round of roundOrder) {
@@ -207,6 +212,7 @@ export function normalizeHistorical(raw: RawHistoricalData, year: number): Tourn
     matches.sort((a, b) => a.date.localeCompare(b.date));
 
     const labelMap: Record<string, string> = {
+      ro32: 'Round of 32',
       ro16: 'Round of 16',
       quarter: 'Quarter-finals',
       semi: 'Semi-finals',
@@ -240,7 +246,7 @@ const hostMap: Record<number, string> = {
   1970: 'Mexico', 1974: 'West Germany', 1978: 'Argentina', 1982: 'Spain',
   1986: 'Mexico', 1990: 'Italy', 1994: 'USA', 1998: 'France',
   2002: 'South Korea / Japan', 2006: 'Germany', 2010: 'South Africa',
-  2014: 'Brazil', 2018: 'Russia', 2022: 'Qatar',
+  2014: 'Brazil', 2018: 'Russia', 2022: 'Qatar', 2026: 'USA / Canada / Mexico',
 };
 
 function deriveHost(_name: string, year: number): string {

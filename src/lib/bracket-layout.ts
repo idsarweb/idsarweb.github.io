@@ -22,9 +22,10 @@ const NODE_H = 72;
 const H_GAP = 120;
 const V_GAP = 40;
 
-const roundOrder: Round[] = ['ro16', 'quarter', 'semi', 'third_place', 'final'];
+const roundOrder: Round[] = ['ro32', 'ro16', 'quarter', 'semi', 'third_place', 'final'];
 
 function getWinner(match: Match): string | null {
+  if (match.score === null) return null;
   const [s1, s2] = match.score.p ?? match.score.et ?? match.score.ft;
   if (s1 > s2) return match.team1Id;
   if (s2 > s1) return match.team2Id;
