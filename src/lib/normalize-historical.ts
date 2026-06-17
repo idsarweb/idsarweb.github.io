@@ -99,7 +99,7 @@ export function normalizeHistorical(raw: RawHistoricalData, year: number): Tourn
   // 1. Build team list from unique participants (include future matches without score)
   const teamNames = new Set<string>();
   for (const m of allMatches) {
-    if (m.score && !Array.isArray(m.score.ft)) continue;
+    if (m.score !== null && (!m.score || !Array.isArray(m.score.ft))) continue;
     teamNames.add(m.team1);
     teamNames.add(m.team2);
   }
